@@ -12,8 +12,8 @@ The Nuget install will install an MVC controller: `UmbracoIdentityAccountControl
 
 The Nuget install will also install some models and views. The models are basically the same as the VS 2013 template ones
 
-[External authentication](External-Authentication)
+## [External authentication](External-Authentication)
 
 Info on external authentication like Google and Facebook auth.
 
-[Known issues/limitations](Known-Issues)
+## [Known issues/limitations](Known-Issues)
