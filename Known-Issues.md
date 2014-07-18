@@ -9,6 +9,8 @@ Lists some known limitations and issues to be aware of
 * Two factor auth support
 * Phone number support
 * Security stamp support
+* Email confirmation
+* Forgot/reset password
 
 All of these limitations are in the `UmbracoIdentity.UmbracoMembersUserManager<T>` class, but you could create your own implementation of this class and override the required methods.
 
