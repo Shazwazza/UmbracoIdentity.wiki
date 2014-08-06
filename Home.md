@@ -10,7 +10,31 @@ Because this is using a different authentication mechanism than Umbraco normally
     
 The Nuget install will install an MVC controller: `UmbracoIdentityAccountController` that contains all of the logic that the VS 2013 template has, except that the logic is updated to work nicely with Umbraco.
 
-The Nuget install will also install some models and views. The models are basically the same as the VS 2013 template ones
+The Nuget install will also install some models and views. The models are basically the same as the VS 2013 template ones and the views that are there can be used as examples on how to integrate everything in Umbraco.
+
+### Umbraco Integration
+
+The easiest way to demonstrate how this all can work is to
+
+* Create a new Document Type, for this example we'll call it "Account"
+* Let it create a template for you
+* Since the Nuget install has already created a view called 'Account.cshtml', this will automatically get used
+* Create a Content item of this document type, publish it and view the result
+
+The Account.cshtml file uses the AccountLayout.cshtml file as the layout and uses 'Foundation' as the css framework. The Account.cshtml file renders 5 main partial views:
+
+When not logged in: 
+
+* ~/Views/UmbracoIdentityAccount/Login.cshtml
+* ~/Views/UmbracoIdentityAccount/ExternalLoginsList.cshtml
+* ~/Views/UmbracoIdentityAccount/Register.cshtml
+
+When logged in:
+
+* ~/Views/UmbracoIdentityAccount/LoginStatus.cshtml
+* ~/Views/UmbracoIdentityAccount/Profile.cshtml
+
+There are other partial views in the ~/Views/UmbracoIdentityAccount folder which are used for other aspects of the Identity integration which you can browse.
 
 ## [External authentication](External-Authentication)
 
