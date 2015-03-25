@@ -16,9 +16,11 @@ The Nuget install will also install some models and views. The models are basica
 
 The easiest way to demonstrate how this all can work is to
 
+* The Nuget install has already created a view called '~/Views/Account.cshtml', be sure to copy/paste the markup in this view to Notepad temporarily
 * Create a new Document Type, for this example we'll call it "Account"
-* Let it create a template for you
-* Since the Nuget install has already created a view called 'Account.cshtml', this will automatically get used
+* Let it create a template for you (this may overwrite the ~/Views/Account.cshtml content)
+* If the ~/Views/Account.cshtml file has been overwritten, paste back in the contents of the file you saved earlier
+
 * Create a Content item of this document type, publish it and view the result
 
 The Account.cshtml file uses the AccountLayout.cshtml file as the layout and uses 'Foundation' as the css framework. The Account.cshtml file renders 5 main partial views:
