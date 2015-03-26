@@ -1,8 +1,7 @@
 Lists some known limitations and issues to be aware of
 
-## Not supported yet
+## Not implemented yet
 
-* Back office auth with ASP.Net Identity
 * ASP.Net Identity Role support
 * ASP.Net Identity Queryable users
 * Lockout support
@@ -11,6 +10,7 @@ Lists some known limitations and issues to be aware of
 * Security stamp support
 * Email confirmation
 * Forgot/reset password
+* Back office auth with ASP.Net Identity - This will come as part of Umbraco's core in v7.3
 
 All of these limitations are in the `UmbracoIdentity.UmbracoMembersUserManager<T>` class, but you could create your own implementation of this class and override the required methods.
 
