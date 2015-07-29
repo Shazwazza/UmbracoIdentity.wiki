@@ -43,3 +43,9 @@ There are other partial views in the ~/Views/UmbracoIdentityAccount folder which
 Info on external authentication like Google and Facebook auth.
 
 ## [Known issues/limitations](Known-Issues)
+
+Some known issues and limitations and potential work arounds
+
+## [Custom Startup/Configuration](Startup-Configuration)
+
+Info on custom startup/configuration and specifying your own user store or user manager.
