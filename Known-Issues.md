@@ -24,4 +24,4 @@ You can however configure this in any way that you want by creating your own ins
 
 This will not work OOTB with load balancing, this is because this stores external login data in a custom SQLCE database located in ~/App_Data. If you want to store this information elsewhere you can implement your own `UmbracoIdentity.IExternalLoginStore` and use that in the `UmbracoMembersUserManager<T>.Create` method or in the ctor of `UmbracoMembersUserManager<T>`
 
-See [Custom Startup/Configuration](Custom Startup/Configuration) for further details on this.
+See [Custom Startup/Configuration](../Startup-Configuration) for further details on this.
