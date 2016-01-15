@@ -5,7 +5,7 @@
 app.ConfigureUserManagerForUmbracoMembers<UmbracoApplicationMember>();
 
 //Ensure owin is configured for Umbraco back office authentication
-app.UseUmbracoBackAuthentication();
+app.UseUmbracoBackOfficeCookieAuthentication(ApplicationContext.Current);
 ```
 
 ##Custom OWIN startup configuration
