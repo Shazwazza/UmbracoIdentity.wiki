@@ -2,7 +2,7 @@ Lists some known limitations and issues to be aware of
 
 ## Not implemented yet
 
-* ASP.Net Identity Role support
+
 * ASP.Net Identity Queryable users
 * Lockout support
 * Two factor auth support
