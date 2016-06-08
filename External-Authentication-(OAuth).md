@@ -1,8 +1,13 @@
 You can plugin pretty much any 3rd party OAuth provider for authentication purposes. External OAuth logins with UmbracoIdentity are the exact same principles as with any standard ASP.Net Identity procedures.
 
 
-A couple of examples:
+Some additional info on some OAuth providers:
 
+## Azure AD B2C
+
+Here's an integration guide:
+
+https://azure.microsoft.com/en-us/documentation/articles/active-directory-b2c-devquickstarts-web-dotnet/
 ##Google
 
 Google by default does not allow OAuth2 support any longer without credentials, so this call
