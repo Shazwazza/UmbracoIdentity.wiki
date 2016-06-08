@@ -1,4 +1,7 @@
-Contains information about external login providers. This is not an extensive list, but providers pointers for a couple. External logins with UmbracoIdentity are the exact same principles as with standard ASP.Net Identity procedures.
+You can plugin pretty much any 3rd party OAuth provider for authentication purposes. External OAuth logins with UmbracoIdentity are the exact same principles as with any standard ASP.Net Identity procedures.
+
+
+A couple of examples:
 
 ##Google
 
