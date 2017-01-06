@@ -17,10 +17,10 @@ There are a 3 overloaded methods for: `ConfigureUserManagerForUmbracoMembers`:
 This is the default one (used in above example)
 
 ```csharp
-     public static void ConfigureUserManagerForUmbracoMembers<T>(this IAppBuilder app,
-            ApplicationContext appContext = null,
-            IdentityEnabledMembersMembershipProvider membershipProvider = null)
-            where T : UmbracoIdentityMember, new()
+ public static void ConfigureUserManagerForUmbracoMembers<T>(this IAppBuilder app,
+		ApplicationContext appContext = null,
+		IdentityEnabledMembersMembershipProvider membershipProvider = null)
+		where T : UmbracoIdentityMember, new()
 ```
 
 ###Custom user store
@@ -33,12 +33,13 @@ Another common reason to use this method is if you want to have a custom IExtern
 instance that stores external logins in your own custom db table instead of SQLCE. A custom
 IExternalUserStore can be specified in the constructor of UmbracoMembersUserStore.
 
-     public static void ConfigureUserManagerForUmbracoMembers<T>(this IAppBuilder app,
-            UmbracoMembersUserStore<T> customUserStore,
-            ApplicationContext appContext,
-            IdentityEnabledMembersMembershipProvider membershipProvider = null)
-            where T : UmbracoIdentityMember, new()
-
+```csharp
+ public static void ConfigureUserManagerForUmbracoMembers<T>(this IAppBuilder app,
+		UmbracoMembersUserStore<T> customUserStore,
+		ApplicationContext appContext,
+		IdentityEnabledMembersMembershipProvider membershipProvider = null)
+		where T : UmbracoIdentityMember, new()
+```
 ###Custom user manager
 
 A custom overload allowing you to specify your own UmbracoMembersUserManager, doing
