@@ -4,17 +4,17 @@
 
 [See the project home page](https://github.com/Shandem/UmbracoIdentity)
 
-## Usage
+## Install
 
-Because this is using a different authentication mechanism than Umbraco normally uses, it means that a few of the MembershipHelper methods will not work, such as sign in/out. You will need to use OWIN to perform these methods. 
+_Important note: Because this is using a different authentication mechanism than Umbraco normally uses, it means that a few of the `MembershipHelper` methods will not work, such as sign in/out. You will need to use OWIN to perform these methods._
     
 The Nuget install will install an MVC controller: `UmbracoIdentityAccountController` that contains all of the logic that the Visual Studio template has, except that the logic is updated to work nicely with Umbraco.
 
 The Nuget install will also install some models and views. The models are basically the same as the Visual Studio template ones and the views that are there can be used as examples on how to integrate everything in Umbraco.
 
-### Umbraco Integration
+## Umbraco Integration
 
-#### Member type updates
+### Member type updates
 
 You must add these properties to your Member Types:
 
@@ -24,7 +24,7 @@ You must add these properties to your Member Types:
 
 If you don't add these properties, you will end up with tons of warnings in your logs and things will not work properly.
 
-#### Quick start
+### Quick start
 
 The easiest way to demonstrate how this all can work is to
 
