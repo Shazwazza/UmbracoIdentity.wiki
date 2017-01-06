@@ -38,7 +38,7 @@ When logged in:
 
 There are other partial views in the ~/Views/UmbracoIdentityAccount folder which are used for other aspects of the Identity integration which you can browse.
 
-## [External authentication](External-Authentication)
+## [External authentication](External-Authentication-(OAuth))
 
 Info on external authentication like Google and Facebook auth.
 
