@@ -36,3 +36,31 @@ app.ConfigureUserManagerForUmbracoMembers<UmbracoMembersUserManager<UmbracoAppli
 ###Security stamp support
 
 5.0.0 now supports ASP.NET Identity's security stamp. You will need to create a new property on your member types to support this, if you don't you will end up with a ton of warnings in your logs and the security stamp feature won't work very well. See: https://github.com/Shazwazza/UmbracoIdentity/wiki/Home/_edit#member-type-updates 
+
+Then to enable the security stamp check you will normally have this in your Startup class:
+
+```csharp
+app.UseCookieAuthentication(
+    //You can modify these options for any customizations you'd like
+    new FrontEndCookieAuthenticationOptions(),
+    PipelineStage.Authenticate); 
+```
+
+which you can change this this:
+
+```csharp
+app.UseCookieAuthentication(new FrontEndCookieAuthenticationOptions
+{
+    Provider = new CookieAuthenticationProvider
+    {
+        // Enables the application to validate the security stamp when the user 
+        // logs in. This is a security feature which is used when you 
+        // change a password or add an external login to your account.  
+        OnValidateIdentity = SecurityStampValidator
+            .OnValidateIdentity<UmbracoMembersUserManager<UmbracoApplicationMember>, UmbracoApplicationMember, int>(
+                TimeSpan.FromMinutes(30),
+                (manager, user) => user.GenerateUserIdentityAsync(manager),
+                UmbracoIdentity.IdentityExtensions.GetUserId<int>)
+    }
+}, PipelineStage.Authenticate);
+```
