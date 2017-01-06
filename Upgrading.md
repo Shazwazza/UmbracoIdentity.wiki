@@ -1,0 +1,32 @@
+#Notes for major version upgrades
+
+##Upgrading from 4.x -> 5.0.0
+
+By default UmbracoIdentity will now store the ExternalLogins table in the Umbraco database instead of a separate SQL CE database. If you wish to use the new table storage within the Umbraco database you have 2 options:
+
+* Leave the default configuration that you have, this will ensure that the db table is created in the Umbraco database, however it will be empty which means that any member that had previously linked an external account will no longer have that account linked. You can let them know they need to re-link their accounts OR...
+* Once the database table is created in the Umbraco database, you can migrate the data from your existing SQL CE database at /App_Data/UmbracoIdentity.sdf to the ExternalLogins table in the Umbraco database
+
+If you want to just keep using the separate SQL CE database that you currently have, you'll need to modify your startup options. By default you should have something like this:
+
+```csharp
+app.ConfigureUserManagerForUmbracoMembers<UmbracoApplicationMember>();
+```
+
+but instead we need to specify some more complex options in order to have a custom `ExternalLoginStore` used for the `UmbracoMembersUserManager`, the code to do that will be:
+
+```csharp
+app.ConfigureUserManagerForUmbracoMembers<UmbracoMembersUserManager<UmbracoApplicationMember>, UmbracoApplicationMember>(
+    ApplicationContext,
+    (options, context) => UmbracoMembersUserManager<UmbracoApplicationMember>.Create(
+        options,
+        ApplicationContext.Services.MemberService,
+        ApplicationContext.Services.MemberTypeService,
+        ApplicationContext.Services.MemberGroupService,
+        //custom login store to force the storage be in an external SQLCE db
+        new ExternalLoginStore(
+            ApplicationContext.ProfilingLogger.Logger,
+            ApplicationContext.DatabaseContext,
+            //use an external SQLCE db file
+            useSeparateDbFile: true)));
+```
