@@ -16,10 +16,12 @@ There are a 3 overloaded methods for: `ConfigureUserManagerForUmbracoMembers`:
 
 This is the default one (used in above example)
 
+```csharp
      public static void ConfigureUserManagerForUmbracoMembers<T>(this IAppBuilder app,
             ApplicationContext appContext = null,
             IdentityEnabledMembersMembershipProvider membershipProvider = null)
             where T : UmbracoIdentityMember, new()
+```
 
 ###Custom user store
 
