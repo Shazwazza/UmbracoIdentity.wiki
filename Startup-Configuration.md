@@ -1,6 +1,6 @@
 ##Normal OWIN startup configuration
 
-```
+```csharp
 //Single method to configure the Identity user manager for use with Umbraco
 app.ConfigureUserManagerForUmbracoMembers<UmbracoApplicationMember>();
 
@@ -42,8 +42,10 @@ IExternalUserStore can be specified in the constructor of UmbracoMembersUserStor
 A custom overload allowing you to specify your own UmbracoMembersUserManager, doing
 this will give you full control over customization
 
-     public static void ConfigureUserManagerForUmbracoMembers<TManager, TUser>(this IAppBuilder app,
-            ApplicationContext appContext,
-            Func<IdentityFactoryOptions<TManager>, IOwinContext, TManager> userManager)
-            where TManager : UmbracoMembersUserManager<TUser>
-            where TUser : UmbracoIdentityMember, new()
+```csharp
+ public static void ConfigureUserManagerForUmbracoMembers<TManager, TUser>(this IAppBuilder app,
+		ApplicationContext appContext,
+		Func<IdentityFactoryOptions<TManager>, IOwinContext, TManager> userManager)
+		where TManager : UmbracoMembersUserManager<TUser>
+		where TUser : UmbracoIdentityMember, new()
+```
