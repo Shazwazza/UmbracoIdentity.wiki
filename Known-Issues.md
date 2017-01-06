@@ -19,9 +19,3 @@ All of these limitations are in the `UmbracoIdentity.UmbracoMembersUserManager<T
 This is meant to work with existing members in Umbraco, therefore this does not take advantage of the new standard of salting and hashing of passwords that is available with OWIN and ASP.Net Identity. 
 
 You can however configure this in any way that you want by creating your own instance of `UmbracoMembersUserManager` and assigning your own `IPasswordHasher`.
-
-## Load balancing
-
-This will not work OOTB with load balancing, this is because this stores external login data in a custom SQLCE database located in ~/App_Data. If you want to store this information elsewhere you can implement your own `UmbracoIdentity.IExternalLoginStore` and use that in the `UmbracoMembersUserManager<T>.Create` method or in the ctor of `UmbracoMembersUserManager<T>`
-
-See [Custom Startup/Configuration](Startup-Configuration) for further details on this.
