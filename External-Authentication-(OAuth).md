@@ -8,7 +8,9 @@ Some additional info on some OAuth providers:
 Here's an integration guide:
 
 https://azure.microsoft.com/en-us/documentation/articles/active-directory-b2c-devquickstarts-web-dotnet/
-##Google
+
+
+## Google
 
 Google by default does not allow OAuth2 support any longer without credentials, so this call
 
