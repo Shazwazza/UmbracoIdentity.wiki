@@ -1,8 +1,8 @@
-#Notes for major version upgrades
+# Notes for major version upgrades
 
-##Upgrading from 4.x -> 5.0.0
+## Upgrading from 4.x -> 5.0.0
 
-###External logins db table
+### External logins db table
 
 By default UmbracoIdentity will now store the ExternalLogins table in the Umbraco database instead of a separate SQL CE database. If you wish to use the new table storage within the Umbraco database you have 2 options:
 
@@ -33,7 +33,7 @@ app.ConfigureUserManagerForUmbracoMembers<UmbracoMembersUserManager<UmbracoAppli
             useSeparateDbFile: true)));
 ```
 
-###Security stamp support
+### Security stamp support
 
 5.0.0 now supports ASP.NET Identity's security stamp. You will need to create a new property on your member types to support this, if you don't you will end up with a ton of warnings in your logs and the security stamp feature won't work very well. See: https://github.com/Shazwazza/UmbracoIdentity/wiki/Home/_edit#member-type-updates 
 
