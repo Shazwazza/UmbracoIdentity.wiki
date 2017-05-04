@@ -7,7 +7,6 @@ Lists some known limitations and issues to be aware of
 * Lockout support
 * Two factor auth support
 * Phone number support
-* Security stamp support
 * Email confirmation
 * Forgot/reset password
 
