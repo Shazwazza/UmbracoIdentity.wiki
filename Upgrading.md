@@ -1,5 +1,13 @@
 # Notes for major version upgrades
 
+## Upgrading from 5.x -> 6.0.0
+
+* Umbraco 7.6.0 is a requirement, it will not work on lower versions.
+* An external SQLCE logins table is no longer supported, all external login will be stored in an `externallogins` table in the Umbraco database. If you are currently using an external SQLCE file to store this data (maybe you started with a very old version) and you wish to retain the current data in this table, you will need to export this data from the SQLCE database and import it into the `externallogins` table in the Umbraco database. Alternatively if you do not retain this data it will mean that all of your members who have linked their accounts to 3rd party auth services would need to re-link them.
+* Some method signatures have changed, primarily the `UmbracoMembersUserManager.Create` methods no longer accept a `Database` instance and instead require a `DatabaseContext` instance, you will need to rebuild your solution and fix any compilation errors.
+
+See milestone for more details: https://github.com/Shazwazza/UmbracoIdentity/milestone/7?closed=1
+
 ## Upgrading from 4.x -> 5.0.0
 
 ### External logins db table
