@@ -1,4 +1,4 @@
-##Normal OWIN startup configuration
+## Normal OWIN startup configuration
 
 ```csharp
 //Single method to configure the Identity user manager for use with Umbraco
@@ -8,7 +8,7 @@ app.ConfigureUserManagerForUmbracoMembers<UmbracoApplicationMember>();
 app.UseUmbracoBackOfficeCookieAuthentication(ApplicationContext.Current);
 ```
 
-##Custom OWIN startup configuration
+## Custom OWIN startup configuration
 
 There are a 3 overloaded methods for: `ConfigureUserManagerForUmbracoMembers`:
 
@@ -23,7 +23,7 @@ This is the default one (used in above example)
 		where T : UmbracoIdentityMember, new()
 ```
 
-###Custom user store
+### Custom user store
 
 A custom overload which is used if you want to supply your own custom UmbracoMembersUserStore
 This can be handy if you need your user store to support more features than what is shipped
@@ -40,7 +40,7 @@ IExternalUserStore can be specified in the constructor of UmbracoMembersUserStor
 		IdentityEnabledMembersMembershipProvider membershipProvider = null)
 		where T : UmbracoIdentityMember, new()
 ```
-###Custom user manager
+### Custom user manager
 
 A custom overload allowing you to specify your own UmbracoMembersUserManager, doing
 this will give you full control over customization
