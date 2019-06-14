@@ -11,6 +11,8 @@ Here's an integration guide:
 * https://pstokes.co.uk/posts/umbraco-members-and-identity-server-part-2/
 * https://pstokes.co.uk/posts/umbraco-members-and-identity-server-part-3/
 
+There's even a Nuget package to help with integration https://www.nuget.org/packages/UmbracoIdentity.IdentityServer
+
 ## Azure AD
 
 Here's an integration guide:
