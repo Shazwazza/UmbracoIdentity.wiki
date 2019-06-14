@@ -3,6 +3,20 @@ You can plugin pretty much any 3rd party OAuth provider for authentication purpo
 
 Some additional info on some OAuth providers:
 
+## Identity Server
+
+Here's an integration guide:
+
+* https://pstokes.co.uk/posts/umbraco-members-and-identity-server-part-1/
+* https://pstokes.co.uk/posts/umbraco-members-and-identity-server-part-2/
+* https://pstokes.co.uk/posts/umbraco-members-and-identity-server-part-3/
+
+## Azure AD
+
+Here's an integration guide:
+
+https://shazwazza.com/post/configuring-azure-active-directory-login-with-umbraco-members/
+
 ## Azure AD B2C
 
 Here's an integration guide:
