@@ -103,7 +103,7 @@ If you are familiar with OWIN then here's been installed and how to use it
 
 ## [External authentication](External-Authentication-(OAuth))
 
-Info on external authentication like Google and Facebook auth.
+Info on external authentication like Azure AD, Identity Server, Google and Facebook auth, etc...
 
 ## [Known issues/limitations](Known-Issues)
 
