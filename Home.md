@@ -94,7 +94,7 @@ Replace the 'type' attribute of your UmbracoMembershipProvider in your web.confi
 
 [*What is OWIN? If you are unsure, be sure to read this before you continue!*](https://github.com/Shazwazza/UmbracoIdentity/wiki/What-is-Owin)
 
-If you are familiar with OWIN then here's been installed and how to use it 
+If you are familiar with OWIN then here's whats been installed and how to use it 
 
 * `Models/UmbracoApplicationMember` - this is similar to the ApplicationUser class that comes with the VS 2013 template, except that this one inherits from UmbracoIdentityMember. You can customize this how you like.
 * `App_Start/UmbracoIdentityStartup` - this is the OWIN startup class that will be used
