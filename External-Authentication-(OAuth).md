@@ -3,16 +3,6 @@ You can plugin pretty much any 3rd party OAuth provider for authentication purpo
 
 Some additional info on some OAuth providers:
 
-## Identity Server
-
-Here's an integration guide:
-
-* https://pstokes.co.uk/posts/umbraco-members-and-identity-server-part-1/
-* https://pstokes.co.uk/posts/umbraco-members-and-identity-server-part-2/
-* https://pstokes.co.uk/posts/umbraco-members-and-identity-server-part-3/
-
-There's even a Nuget package to help with integration https://www.nuget.org/packages/UmbracoIdentity.IdentityServer
-
 ## Azure AD
 
 Here's an integration guide:
@@ -24,7 +14,6 @@ https://shazwazza.com/post/configuring-azure-active-directory-login-with-umbraco
 Here's an integration guide:
 
 https://azure.microsoft.com/en-us/documentation/articles/active-directory-b2c-devquickstarts-web-dotnet/
-
 
 ## Google
 
@@ -43,3 +32,7 @@ http://code.msdn.microsoft.com/windowsdesktop/MVC5-Authentication-App-b5200efd
 You can create a FB app here:
 
 https://developers.facebook.com/
+
+## Identity Server
+
+There's an old communnity Nuget package to help with integration https://www.nuget.org/packages/UmbracoIdentity.IdentityServer but unfortunately it seems like it's no longer maintained, however the package and source code could still work or help https://github.com/stokesy43/UmbracoIdentity.IdentityServer
