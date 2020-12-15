@@ -10,7 +10,7 @@ Lists some known limitations and issues to be aware of
 * Email confirmation
 * Forgot/reset password
 
-All of these limitations are in the `UmbracoIdentity.UmbracoMembersUserManager<T>` class, but you could create your own implementation of this class and override the required methods. See [Custom Startup/Configuration](Startup-Configuration) for further details on this.
+All of these limitations are in the `UmbracoIdentity.UmbracoMembersUserManager<T>` class, but you could create your own implementation of this class and override the required methods. See [Custom Startup/Configuration](Startup-Configuration) and [Extending](https://github.com/Shazwazza/UmbracoIdentity/wiki/Adding-Features) for further details on this.
 
 ## Passwords
 
