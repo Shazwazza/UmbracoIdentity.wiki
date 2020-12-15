@@ -4,6 +4,10 @@ In some cases, this could mean extending the user manager and overriding some of
 
 The best resource for understanding how the user manager interacts with the user store is to look at the [ASP.NET source](https://github.com/aspnet/AspNetIdentity/blob/master/src/Microsoft.AspNet.Identity.Core/UserManager.cs)
 
+In some cases you may need to have a custom user and extend the default UmbracoIdentityMember to add custom properties to it. That is fully supported and it's why the `TMember` generic type is used everywhere.
+
+You can configure these custom stores, managers and users [on startup](https://github.com/Shazwazza/UmbracoIdentity/wiki/Startup-Configuration)
+
 ## Custom user store
 
 This is an example of a custom user store implementation that implements the `IUserLockoutStore` feature which persists the 
