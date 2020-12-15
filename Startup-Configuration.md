@@ -10,11 +10,13 @@ app.UseUmbracoBackOfficeCookieAuthentication(ApplicationContext.Current);
 
 ## Custom OWIN startup configuration
 
-There are a 3 overloaded methods for: `ConfigureUserManagerForUmbracoMembers`:
+There are a 2 overloaded methods for: `ConfigureUserManagerForUmbracoMembers`:
 
 ### Default
 
-This is the default one (used in above example)
+This is the default one (used in above example) which just configures the default members user manager and user stores while 
+allowing you to pass a custom implementation of `UmbracoIdentityMember` as the `T` type parameter if you need one.
+It also lets you pass in a custom membership provider but this would be very rare.
 
 ```csharp
  public static void ConfigureUserManagerForUmbracoMembers<T>(this IAppBuilder app,
@@ -23,15 +25,12 @@ This is the default one (used in above example)
 		where T : UmbracoIdentityMember, new()
 ```
 
-### Custom user store
+### Custom user store / user manager
 
-A custom overload which is used if you want to supply your own custom UmbracoMembersUserStore
-This can be handy if you need your user store to support more features than what is shipped
-by default. 
-
-Another common reason to use this method is if you want to have a custom IExternalUserStore
-instance that stores external logins in your own custom db table instead of SQLCE. A custom
-IExternalUserStore can be specified in the constructor of UmbracoMembersUserStore.
+A custom overload which is used if you want to supply your own custom `UmbracoMembersUserStore`
+This will be required if you are adding additional support to the user store implementation 
+than what is shipped by default. For example, if you wanted to implement `IUserLockoutStore`,
+`IUserPhoneNumberStore`, `IUserTwoFactorStore`, etc... (see [not implemented features](https://github.com/Shazwazza/UmbracoIdentity/wiki/Known-Issues#not-implemented-yet) for more info)
 
 ```csharp
  public static void ConfigureUserManagerForUmbracoMembers<T>(this IAppBuilder app,
@@ -40,15 +39,64 @@ IExternalUserStore can be specified in the constructor of UmbracoMembersUserStor
 		IdentityEnabledMembersMembershipProvider membershipProvider = null)
 		where T : UmbracoIdentityMember, new()
 ```
-### Custom user manager
 
-A custom overload allowing you to specify your own UmbracoMembersUserManager, doing
-this will give you full control over customization
+This is a complex method with callbacks because a user manager and therefore a user store are OWIN
+request scoped instances, meaning a new instance of each is created for each OWIN request. This is 
+a requirement of ASP.NET Identity.
 
-```csharp
- public static void ConfigureUserManagerForUmbracoMembers<TManager, TUser>(this IAppBuilder app,
-		ApplicationContext appContext,
-		Func<IdentityFactoryOptions<TManager>, IOwinContext, TManager> userManager)
-		where TManager : UmbracoMembersUserManager<TUser>
-		where TUser : UmbracoIdentityMember, new()
+#### Example 1
+
+This shows how you can have a custom user store while using the default user manager
+
+```cs
+app.ConfigureUserManagerForUmbracoMembers<UmbracoMembersUserManager<UmbracoApplicationMember>, UmbracoApplicationMember>(
+    (options, owinCtx) =>
+    {
+        // Get the membership provider
+        var membershipProvider = Membership.Providers["UmbracoMembershipProvider"] as IdentityEnabledMembersMembershipProvider;
+
+        // Create the user store
+        var userStore = new CustomUmbracoMembersUserStore<UmbracoApplicationMember>(
+                Current.ProfilingLogger,
+                Services.MemberService,
+                Services.MemberTypeService,
+                Services.MemberGroupService,
+                membershipProvider,
+                new ExternalLoginStore(Current.ScopeProvider));
+
+        // Create the manager and initialize with default settings
+        var manager = UmbracoMembersUserManager<UmbracoApplicationMember>.Create(options, userStore, membershipProvider);
+
+        return manager;
+    });
+```
+
+#### Example 2
+
+This shows how you can have a custom user store and a custom user manager
+
+```cs
+app.ConfigureUserManagerForUmbracoMembers<CustomUmbracoMembersUserManager<UmbracoApplicationMember>, UmbracoApplicationMember>(
+    (options, owinCtx) =>
+    {
+        // Get the membership provider
+        var membershipProvider = Membership.Providers["UmbracoMembershipProvider"] as IdentityEnabledMembersMembershipProvider;
+
+        // Create the user store
+        var userStore = new CustomUmbracoMembersUserStore<UmbracoApplicationMember>(
+                Current.ProfilingLogger,
+                Services.MemberService,
+                Services.MemberTypeService,
+                Services.MemberGroupService,
+                membershipProvider,
+                new ExternalLoginStore(Current.ScopeProvider));
+
+        // Create the manager
+        var manager = new CustomUmbracoMembersUserManager<UmbracoApplicationMember>(userStore);
+
+        // initialize it with the default settings
+        CustomUmbracoMembersUserManager<UmbracoApplicationMember>.Configure(manager, membershipProvider, options);
+
+        return manager;
+    });
 ```
