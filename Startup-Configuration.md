@@ -10,6 +10,8 @@ app.UseUmbracoBackOfficeCookieAuthentication(ApplicationContext.Current);
 
 ## Custom OWIN startup configuration
 
+Generally you can just use the default that is shipped but if you are extending or [customizing/extending the user store/manager](https://github.com/Shazwazza/UmbracoIdentity/wiki/Adding-Features) then you will need to use the 2nd overload.
+
 There are a 2 overloaded methods for: `ConfigureUserManagerForUmbracoMembers`:
 
 ### Default
